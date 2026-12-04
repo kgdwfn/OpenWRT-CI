@@ -23,10 +23,6 @@ CONFIG_PACKAGE_kmod-tun=y
 # ===== 访问 AP/光猫 =====
 CONFIG_PACKAGE_luci-app-ap-modem=y
 
-# ===== Turbo ACC 网络加速 =====
-# 现网实测装着且运行正常，与 NSS 无冲突
-CONFIG_PACKAGE_luci-app-turboacc=y
-
 # ===== OAF 行为管理 =====
 CONFIG_PACKAGE_luci-app-oaf=y
 CONFIG_PACKAGE_kmod-oaf=y

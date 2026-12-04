@@ -23,22 +23,6 @@ UPDATE_PACKAGE "lucky" "gdy666/luci-app-lucky" "main"
 # 避免和原版组件冲突（这是 Packages.sh 第 46 行注释给出的官方写法）
 UPDATE_PACKAGE "open-app-filter" "destan19/OpenAppFilter" "master" "" "luci-app-appfilter oaf"
 
-# ===== Turbo ACC 网络加速 =====
-# mufeng05/turboacc 根目录没有 Makefile，不能直接当包用。
-# 正确做法：克隆到源码根目录，执行它自带的 add_turboacc.sh，
-# 该脚本会按内核版本选择补丁并生成 ./package/turboacc/luci-app-turboacc 等目录。
-if grep -q '^CONFIG_PACKAGE_luci-app-turboacc=y' "$GITHUB_WORKSPACE/Config/PRIVATE.txt" 2>/dev/null; then
-    rm -rf ./turboacc
-    git clone --depth=1 --single-branch --branch main https://github.com/mufeng05/turboacc.git ./turboacc
-    bash ./turboacc/add_turboacc.sh
-    rm -rf ./turboacc
-    # 修复：ImmortalWrt 源码自带 hack-*/952-net-conntrack-events-support-multiple-registrant.patch，
-    # add_turboacc.sh 又会复制一份 952-add-...patch 到同目录。两个补丁同编号会被依次应用，
-    # 后一个因改动已打上而失败，导致 toolchain/kernel-headers 编译中止（退出码 2）。
-    # 删除源码自带的那份，保留 Turbo ACC 的版本（实测能完整应用，且 953-shortcut-fe 补丁依赖它）。
-    rm -f ./target/linux/generic/hack-*/952-net-conntrack-events-support-multiple-registrant.patch
-fi
-
 # ===== OpenVPN 服务器：改用 openwrt.ai 私有包（kiddin9/op-packages，6.0-r3） =====
 # 现网 Kwrt 装的是 luci-app-openvpn-server-client 6.0-r1，源码开源在 kiddin9/op-packages。
 # 官方 luci-app-openvpn-server 与私有包的 LuCI 控制器同名
