@@ -30,6 +30,8 @@ permissions: write-all
 #CI任务
 jobs:
   config:
+    # 亚瑟定制：已关闭AIROHA 机型的编译，恢复时删除下面这行 if
+    if: false
     name: ${{matrix.CONFIG}}
     strategy:
       fail-fast: false
