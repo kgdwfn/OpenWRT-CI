@@ -32,6 +32,11 @@ if grep -q '^CONFIG_PACKAGE_luci-app-turboacc=y' "$GITHUB_WORKSPACE/Config/PRIVA
     git clone --depth=1 --single-branch --branch main https://github.com/mufeng05/turboacc.git ./turboacc
     bash ./turboacc/add_turboacc.sh
     rm -rf ./turboacc
+    # 修复：ImmortalWrt 源码自带 hack-*/952-net-conntrack-events-support-multiple-registrant.patch，
+    # add_turboacc.sh 又会复制一份 952-add-...patch 到同目录。两个补丁同编号会被依次应用，
+    # 后一个因改动已打上而失败，导致 toolchain/kernel-headers 编译中止（退出码 2）。
+    # 删除源码自带的那份，保留 Turbo ACC 的版本（实测能完整应用，且 953-shortcut-fe 补丁依赖它）。
+    rm -f ./target/linux/generic/hack-*/952-net-conntrack-events-support-multiple-registrant.patch
 fi
 
 # ===== OpenVPN 服务器：改用 openwrt.ai 私有包（kiddin9/op-packages，6.0-r3） =====
