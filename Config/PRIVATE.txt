@@ -42,13 +42,14 @@ CONFIG_PACKAGE_wireguard-tools=y
 CONFIG_PACKAGE_luci-proto-wireguard=y
 
 # ===== UPnP IGD 与 PCP =====
-# GENERAL.txt 第 9 行已开 CONFIG_PACKAGE_luci-app-upnp=y，此处不重复
+# 亚瑟定制：GENERAL.txt 里的重复声明已删，此处是 UPnP 总开关的唯一来源
 # VIKINGYFY 源已提供 miniupnpd-nftables，这里显式开总开关
 CONFIG_PACKAGE_luci-app-upnp=y
 CONFIG_PACKAGE_miniupnpd=y
 
 # ===== 网络唤醒 =====
-# 本仓库用 luci-app-wolultra 替代原版 luci-app-wol（GENERAL.txt 第 10、13 行）
+# 亚瑟定制：本仓库用 luci-app-wolultra 替代原版 luci-app-wol
+# GENERAL.txt 已关掉原版 luci-app-wol 并删除重复的 wolultra 声明，此处是唯一来源
 # 若你要保留现网那种经典 WOL 界面，把下面两行对调
 CONFIG_PACKAGE_luci-app-wolultra=y
 # CONFIG_PACKAGE_luci-app-wol=y

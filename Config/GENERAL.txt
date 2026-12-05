@@ -1,17 +1,17 @@
 #科学插件调整
+# 亚瑟定制：关闭 homeproxy（sing-box 内核代理），代理统一用 PRIVATE.txt 里的 PassWall
 CONFIG_PACKAGE_luci-app-homeproxy=n
 #增加插件
 CONFIG_PACKAGE_luci-app-autoreboot=y
-
+# 亚瑟定制：关闭 gecoosac，与 PassWall 功能重叠
+CONFIG_PACKAGE_luci-app-gecoosac=n
 CONFIG_PACKAGE_luci-app-diskmanager=y
 CONFIG_PACKAGE_luci-app-natmapt=y
-CONFIG_PACKAGE_luci-app-upnp=y
-CONFIG_PACKAGE_luci-app-wolultra=y
+CONFIG_PACKAGE_luci-app-samba4=y
+# 亚瑟定制：UPnP / WOL 已统一在 PRIVATE.txt 开启，此处不再重复声明
 #删除插件
 CONFIG_PACKAGE_luci-app-attendedsysupgrade=n
 CONFIG_PACKAGE_luci-app-wol=n
-CONFIG_PACKAGE_luci-app-samba4=n
-CONFIG_PACKAGE_luci-app-gecoosac=n
 #参数调整
 CONFIG_CCACHE=y
 CONFIG_DEVEL=y
@@ -22,13 +22,15 @@ CONFIG_TARGET_MULTI_PROFILE=y
 CONFIG_TARGET_PER_DEVICE_ROOTFS=y
 CONFIG_TARGET_ROOTFS_INITRAMFS=n
 #内核调整
-CONFIG_PACKAGE_kmod-ata-ahci=y
-CONFIG_PACKAGE_kmod-ata-core=y
+# 亚瑟定制：eMMC 机型，无 SATA / NVMe / 声卡 / 苹果设备，关闭相关驱动
+CONFIG_PACKAGE_kmod-ata-ahci=n
+CONFIG_PACKAGE_kmod-ata-core=n
 CONFIG_PACKAGE_kmod-bonding=y
 CONFIG_PACKAGE_kmod-dsa=y
 CONFIG_PACKAGE_kmod-dummy=y
 CONFIG_PACKAGE_kmod-fs-btrfs=y
-CONFIG_PACKAGE_kmod-fs-ksmbd=y
+# 已有 samba4 用户态服务，关闭重复的内核态 ksmbd
+CONFIG_PACKAGE_kmod-fs-ksmbd=n
 CONFIG_PACKAGE_kmod-fuse=y
 CONFIG_PACKAGE_kmod-inet-diag=y
 CONFIG_PACKAGE_kmod-inet-mptcp-diag=y
@@ -51,20 +53,21 @@ CONFIG_PACKAGE_kmod-nft-tproxy=y
 CONFIG_PACKAGE_kmod-nft-xfrm=y
 CONFIG_PACKAGE_kmod-nvme=n
 CONFIG_PACKAGE_kmod-ovpn-backports=y
-CONFIG_PACKAGE_kmod-sound-core=y
-CONFIG_PACKAGE_kmod-tun=y
+CONFIG_PACKAGE_kmod-sound-core=n
+# 亚瑟定制：kmod-tun 已在 PRIVATE.txt（OpenVPN 段）开启，此处不重复
 CONFIG_PACKAGE_kmod-usb3=y
 CONFIG_PACKAGE_kmod-usb-audio=n
 CONFIG_PACKAGE_kmod-usb-core=y
 CONFIG_PACKAGE_kmod-usb-dwc3=y
 CONFIG_PACKAGE_kmod-usb-ehci=y
-CONFIG_PACKAGE_kmod-usb-net=n
+CONFIG_PACKAGE_kmod-usb-net=y
+# 亚瑟定制：USB 网卡只保留 4G 网卡通用模式（ECM/NCM/MBIM），其余芯片驱动关闭
 CONFIG_PACKAGE_kmod-usb-net-asix=n
 CONFIG_PACKAGE_kmod-usb-net-asix-ax88179=n
 CONFIG_PACKAGE_kmod-usb-net-cdc-eem=n
-CONFIG_PACKAGE_kmod-usb-net-cdc-ether=n
-CONFIG_PACKAGE_kmod-usb-net-cdc-mbim=n
-CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=n
+CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-mbim=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
 CONFIG_PACKAGE_kmod-usb-net-cdc-subset=n
 CONFIG_PACKAGE_kmod-usb-net-huawei-cdc-ncm=n
 CONFIG_PACKAGE_kmod-usb-net-ipheth=n
@@ -85,7 +88,8 @@ CONFIG_PACKAGE_automount=y
 CONFIG_PACKAGE_blkid=y
 CONFIG_PACKAGE_cfdisk=y
 CONFIG_PACKAGE_cgdisk=y
-CONFIG_PACKAGE_coremark=y
+# 纯跑分工具，对日常使用无价值，关闭
+CONFIG_PACKAGE_coremark=n
 CONFIG_PACKAGE_cpufreq=y
 CONFIG_PACKAGE_curl=y
 CONFIG_PACKAGE_dmesg=y
@@ -97,8 +101,8 @@ CONFIG_PACKAGE_gdisk=y
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_ip-full=y
-CONFIG_PACKAGE_libimobiledevice=y
-CONFIG_PACKAGE_libnvme=y
+CONFIG_PACKAGE_libimobiledevice=n
+CONFIG_PACKAGE_libnvme=n
 CONFIG_PACKAGE_lsblk=y
 CONFIG_PACKAGE_luci-base=y
 CONFIG_PACKAGE_luci-compat=y
@@ -108,7 +112,7 @@ CONFIG_PACKAGE_luci-lua-runtime=y
 CONFIG_PACKAGE_luci-proto-relay=y
 CONFIG_PACKAGE_mmc-utils=y
 CONFIG_PACKAGE_nand-utils=y
-CONFIG_PACKAGE_nvme-cli=y
+CONFIG_PACKAGE_nvme-cli=n
 CONFIG_PACKAGE_openssh-keygen=y
 CONFIG_PACKAGE_openssh-sftp-server=y
 CONFIG_PACKAGE_openssl-util=y
@@ -118,7 +122,7 @@ CONFIG_PACKAGE_sgdisk=y
 CONFIG_PACKAGE_smartmontools=y
 CONFIG_PACKAGE_smartmontools-drivedb=y
 CONFIG_PACKAGE_stuntman-client=y
-CONFIG_PACKAGE_usb-modeswitch=n
-CONFIG_PACKAGE_usbmuxd=y
+CONFIG_PACKAGE_usb-modeswitch=y
+CONFIG_PACKAGE_usbmuxd=n
 CONFIG_PACKAGE_usbutils=y
 CONFIG_PACKAGE_xz-utils=y
