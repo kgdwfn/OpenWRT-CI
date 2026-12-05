@@ -15,7 +15,8 @@ CONFIG_PACKAGE_luci-app-msd_lite=y
 # 改用 openwrt.ai 私有包 kiddin9/op-packages 的 luci-app-openvpn-server-client
 # 与现网 Kwrt 界面一致。官方 luci-app-openvpn-server 与它控制器同名，必须二选一
 # CONFIG_PACKAGE_luci-app-openvpn-server is not set   # 与私有包冲突，禁用
-CONFIG_PACKAGE_luci-app-openvpn-server-client=y
+CONFIG_PACKAGE_luci-app-openvpn-server
+CONFIG_PACKAGE_luci-i18n-openvpn-server-zh-cn
 CONFIG_PACKAGE_openvpn-openssl=y
 CONFIG_PACKAGE_openvpn-easy-rsa=y
 CONFIG_PACKAGE_kmod-tun=y
