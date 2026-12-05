@@ -7,7 +7,7 @@ CONFIG_PACKAGE_luci-app-autoreboot=y
 CONFIG_PACKAGE_luci-app-gecoosac=n
 CONFIG_PACKAGE_luci-app-diskmanager=y
 CONFIG_PACKAGE_luci-app-natmapt=y
-CONFIG_PACKAGE_luci-app-samba4=y
+CONFIG_PACKAGE_luci-app-samba4=n
 # 亚瑟定制：UPnP / WOL 已统一在 PRIVATE.txt 开启，此处不再重复声明
 #删除插件
 CONFIG_PACKAGE_luci-app-attendedsysupgrade=n
