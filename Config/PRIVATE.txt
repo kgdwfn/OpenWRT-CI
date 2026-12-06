@@ -3,8 +3,9 @@
 # 机制：Scripts/Settings.sh 第 35-38 行把本文件原样追加到 .config
 # 说明：本文件只写插件开关，不写设备型号；设备型号由 IPQ60XX-WIFI-YES.txt 决定
 
-# ===== 家长控制 =====
-CONFIG_PACKAGE_luci-app-parentcontrol=y
+# ===== 家长控制（已关闭）=====
+# 不编译该插件；Scripts/PRIVATE.sh 仍会拉取源码，但不会进入固件
+CONFIG_PACKAGE_luci-app-parentcontrol=n
 
 # ===== 组播转换 =====
 # msd_lite 主程序与 LuCI 界面在 immortalwrt feed 默认分支都有
@@ -32,9 +33,10 @@ CONFIG_PACKAGE_luci-app-oaf=y
 CONFIG_PACKAGE_kmod-oaf=y
 CONFIG_PACKAGE_appfilter=y
 
-# ===== Lucky 大吉 =====
-CONFIG_PACKAGE_luci-app-lucky=y
-CONFIG_PACKAGE_lucky=y
+# ===== Lucky 大吉（已关闭）=====
+# 主程序与 LuCI 界面都不编译；Scripts/PRIVATE.sh 仍拉取源码但不进固件
+CONFIG_PACKAGE_luci-app-lucky=n
+CONFIG_PACKAGE_lucky=n
 
 # ===== PassWall 核心 =====
 # Packages.sh 第 62 行已拉取 openwrt-passwall 源码，这里开总开关
