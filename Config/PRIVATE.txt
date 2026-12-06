@@ -36,6 +36,13 @@ CONFIG_PACKAGE_lucky=y
 # ===== PassWall 核心 =====
 # Packages.sh 第 62 行已拉取 openwrt-passwall 源码，这里开总开关
 CONFIG_PACKAGE_luci-app-passwall=y
+# Handles.sh 把出厂 dns_mode 改成 sing-box + DoH，必须保证 sing-box 内核与 DNS 组件都在，
+# 不能只依赖 Makefile 里 "default y if aarch64" 的隐式选择。
+CONFIG_PACKAGE_luci-app-passwall_INCLUDE_SingBox=y
+CONFIG_PACKAGE_sing-box=y
+CONFIG_PACKAGE_chinadns-ng=y
+CONFIG_PACKAGE_dns2socks=y
+CONFIG_PACKAGE_dnsmasq-full=y
 
 # ===== WireGuard 完整组件 =====
 # GENERAL.txt 只有 kmod-wireguard，这里补齐 userspace 与协议界面
