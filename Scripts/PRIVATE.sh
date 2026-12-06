@@ -23,17 +23,9 @@ UPDATE_PACKAGE "lucky" "gdy666/luci-app-lucky" "main"
 # 避免和原版组件冲突（这是 Packages.sh 第 46 行注释给出的官方写法）
 UPDATE_PACKAGE "open-app-filter" "destan19/OpenAppFilter" "master" "" "luci-app-appfilter oaf"
 
-# ===== OpenVPN 服务器：改用 openwrt.ai 私有包（kiddin9/op-packages，6.0-r3） =====
-# 现网 Kwrt 装的是 luci-app-openvpn-server-client 6.0-r1，源码开源在 kiddin9/op-packages。
-# 官方 luci-app-openvpn-server 与私有包的 LuCI 控制器同名
-# （luci.controller.openvpn-server，菜单 admin/vpn/openvpn-server），同时编译会互相覆盖，
-# 所以删除官方包，只保留私有包。
-if grep -q '^CONFIG_PACKAGE_luci-app-openvpn-server-client=y' "$GITHUB_WORKSPACE/Config/PRIVATE.txt" 2>/dev/null; then
-    rm -rf ./feeds/luci/applications/luci-app-openvpn-server
-    # 第4个参数 pkg：从大杂烩仓库里只提取 luci-app-openvpn-server-client 到 package/，
-    # 其余目录自动丢弃，不会污染配置（这是 UPDATE_PACKAGE 的官方用法）
-    UPDATE_PACKAGE "luci-app-openvpn-server-client" "kiddin9/op-packages" "main" "pkg"
-fi
+# ===== OpenVPN 服务器 =====
+# 由 Config/PRIVATE.txt 开启 feed 官方包 luci-app-openvpn-server；
+# 不再拉取 kiddin9/op-packages 的 6.0 client 包（LuCI 控制器同名会互相覆盖）。
 # openvpn-openssl、openvpn-easy-rsa、kmod-tun 由 feeds 原生提供，无需额外拉取。
 
 # ===== 组播转换 =====

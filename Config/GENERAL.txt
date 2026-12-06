@@ -8,6 +8,10 @@ CONFIG_PACKAGE_luci-app-gecoosac=n
 CONFIG_PACKAGE_luci-app-diskmanager=y
 CONFIG_PACKAGE_luci-app-natmapt=y
 CONFIG_PACKAGE_luci-app-samba4=n
+# 不开网络文件共享：服务端、内核态 ksmbd、ksmbd 界面一并显式关闭
+CONFIG_PACKAGE_samba4-server=n
+CONFIG_PACKAGE_ksmbd-server=n
+CONFIG_PACKAGE_luci-app-ksmbd=n
 # 亚瑟定制：UPnP / WOL 已统一在 PRIVATE.txt 开启，此处不再重复声明
 #删除插件
 CONFIG_PACKAGE_luci-app-attendedsysupgrade=n
@@ -29,7 +33,7 @@ CONFIG_PACKAGE_kmod-bonding=y
 CONFIG_PACKAGE_kmod-dsa=y
 CONFIG_PACKAGE_kmod-dummy=y
 CONFIG_PACKAGE_kmod-fs-btrfs=y
-# 已有 samba4 用户态服务，关闭重复的内核态 ksmbd
+# 不开网络文件共享，内核态 ksmbd 保持关闭
 CONFIG_PACKAGE_kmod-fs-ksmbd=n
 CONFIG_PACKAGE_kmod-fuse=y
 CONFIG_PACKAGE_kmod-inet-diag=y
@@ -60,8 +64,8 @@ CONFIG_PACKAGE_kmod-usb-audio=n
 CONFIG_PACKAGE_kmod-usb-core=y
 CONFIG_PACKAGE_kmod-usb-dwc3=y
 CONFIG_PACKAGE_kmod-usb-ehci=y
-CONFIG_PACKAGE_kmod-usb-net=y
-# 亚瑟定制：USB 网卡只保留 4G 网卡通用模式（ECM/NCM/MBIM），其余芯片驱动关闭
+CONFIG_PACKAGE_kmod-usb-net=n
+# 亚瑟定制：不装 USB 网卡，总开关与以下所有 USB 网卡驱动全部关闭
 CONFIG_PACKAGE_kmod-usb-net-asix=n
 CONFIG_PACKAGE_kmod-usb-net-asix-ax88179=n
 CONFIG_PACKAGE_kmod-usb-net-cdc-eem=n

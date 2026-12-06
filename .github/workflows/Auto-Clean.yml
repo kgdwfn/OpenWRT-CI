@@ -4,9 +4,9 @@
 name: Auto-Clean
 
 on:
-  #自动清理：每天早上5点
+  #自动清理：每天早上 5 点（北京时间；Actions cron 按 UTC 解析，故写作 21:00）
   schedule:
-    - cron: 13 13 * * *
+    - cron: 0 21 * * *
   #手动清理
   workflow_dispatch:
 

@@ -44,7 +44,7 @@ https://drive.wrt.moe/uboot/mediatek
 
 # 固件简要说明
 
-固件每天早上5点自动编译。
+固件每天早上 5 点自动编译（北京时间；GitHub Actions 的 cron 按 UTC 解析，实际写作 `0 21 * * *`）。
 
 固件信息里的时间为编译开始的时间，方便核对上游源码提交时间。
 
